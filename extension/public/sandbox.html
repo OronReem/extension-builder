@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script>
+(function () {
+  var preview = null;
+
+  function getPreview() {
+    if (!preview) {
+      preview = document.createElement('iframe');
+      preview.setAttribute('sandbox', 'allow-scripts allow-downloads');
+      preview.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;border:none;';
+      document.body.appendChild(preview);
+    }
+    return preview;
+  }
+
+  window.addEventListener('message', function (event) {
+    if (!event.data) return;
+
+    if (event.data.type === 'LOAD_HTML') {
+      // Parent is sending new HTML to render — load it in the nested iframe
+      getPreview().srcdoc = event.data.html;
+      return;
+    }
+
+    if (event.source === window.parent) {
+      // CHROME_API_RESPONSE from PreviewPanel → forward to popup iframe
+      if (preview && preview.contentWindow) {
+        preview.contentWindow.postMessage(event.data, '*');
+      }
+    } else {
+      // CHROME_API_CALL from popup iframe → forward to PreviewPanel
+      window.parent.postMessage(event.data, '*');
+    }
+  });
+})();
+</script>
+</head>
+<body style="margin:0;padding:0;overflow:hidden;"></body>
+</html>

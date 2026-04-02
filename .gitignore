@@ -1,0 +1,17 @@
+# Claude internal
+.claude/
+INSTRUCTIONS.md
+PLAN.md
+
+# Dependencies
+node_modules/
+
+# Build output
+extension/dist/
+
+# Vercel
+.vercel/
+
+# OS
+.DS_Store
+Thumbs.db

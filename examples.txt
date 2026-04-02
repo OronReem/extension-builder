@@ -1,0 +1,24 @@
+Example prompts for Extension Builder
+======================================
+
+These are prompts you can type directly into the extension to generate a working Chrome Extension.
+
+--- PAGE STYLING ---
+Create a dark mode toggler that adds a dark filter to any webpage with a single click.
+Create an extension that highlights every image on the current page with a bright colored border.
+
+--- DATA EXTRACTION ---
+Create an extension with a button that collects all links on the current page and downloads them as a CSV file.
+
+--- PRODUCTIVITY ---
+Create a Pomodoro timer with 25-minute work sessions and 5-minute breaks, with a notification when each session ends.
+Create a reading time estimator that calculates and displays how many minutes the current page will take to read.
+
+--- ACCESSIBILITY ---
+Create an extension with a + and − button that makes the text on the current page larger or smaller.
+
+--- FUN / CREATIVE ---
+Create an extension that replaces every word on the current page with a custom word that the user types into a text box.
+
+--- TAB MANAGEMENT ---
+Create a tab counter that shows how many tabs are currently open across all Chrome windows.

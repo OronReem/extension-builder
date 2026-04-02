@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Extension Builder — Build Chrome Extensions with AI</title>
+  <link rel="icon" type="image/png" href="/icon128.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+
+    .hero-bg {
+      background: #F9FAFB;
+    }
+
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px -8px rgba(0,0,0,0.12);
+    }
+
+    .btn-primary {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -4px rgba(0,0,0,0.25);
+    }
+
+    .btn-secondary {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -4px rgba(0,0,0,0.10);
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stagger-1 { transition-delay: 0ms; }
+    .stagger-2 { transition-delay: 80ms; }
+    .stagger-3 { transition-delay: 160ms; }
+    .stagger-4 { transition-delay: 240ms; }
+    .stagger-5 { transition-delay: 320ms; }
+    .stagger-6 { transition-delay: 400ms; }
+  </style>
+</head>
+<body class="bg-[#F9FAFB] text-gray-900 antialiased">
+
+  <!-- ── NAV ───────────────────────────────────────────────────────────── -->
+  <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+
+      <!-- Logo -->
+      <div class="flex items-center gap-2.5">
+        <img src="/icon128.png" class="w-8 h-8" alt="Extension Builder icon" />
+        <span class="font-bold text-gray-900 text-[17px] tracking-tight">Extension Builder</span>
+      </div>
+
+      <!-- Links -->
+      <div class="hidden sm:flex items-center gap-6">
+        <a href="#features"     class="text-gray-500 hover:text-gray-900 text-sm font-medium transition-colors">Features</a>
+        <a href="#how-it-works" class="text-gray-500 hover:text-gray-900 text-sm font-medium transition-colors">How it works</a>
+        <a href="#demo"         class="text-gray-500 hover:text-gray-900 text-sm font-medium transition-colors">Demo</a>
+      </div>
+
+      <!-- CTA -->
+      <a href="/extension.zip" download class="btn-primary px-4 py-2 bg-gray-900 hover:bg-gray-800 text-white text-sm font-semibold rounded-lg shadow-sm">
+        Download Extension
+      </a>
+    </div>
+  </nav>
+
+  <!-- ── HERO ──────────────────────────────────────────────────────────── -->
+  <section class="hero-bg pt-28 pb-24 px-6">
+    <div class="max-w-4xl mx-auto text-center">
+
+      <span class="inline-block text-gray-400 text-xs font-bold uppercase tracking-[0.18em] mb-5">
+        AI-Powered Chrome Extension IDE
+      </span>
+
+      <h1 class="text-5xl md:text-[64px] font-extrabold text-gray-900 leading-[1.1] tracking-tight mb-6">
+        Build Chrome Extensions<br/>
+        <span class="text-gray-500">with AI</span>
+      </h1>
+
+      <p class="text-xl text-gray-500 max-w-2xl mx-auto mb-10 leading-relaxed">
+        Describe what you want in plain English. Get a fully working Chrome Extension —
+        with live preview, code inspection, and one-click download.
+        <span class="font-semibold text-gray-700">No coding required.</span>
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <a href="/extension.zip" download class="btn-primary px-8 py-4 bg-gray-900 hover:bg-gray-800 text-white font-semibold rounded-xl text-base shadow-md">
+          Download Extension — it's free
+        </a>
+        <a href="#demo" class="btn-secondary px-8 py-4 bg-white hover:bg-gray-50 text-gray-700 font-semibold rounded-xl text-base border border-gray-200 shadow-sm">
+          Watch Demo ↓
+        </a>
+      </div>
+
+      <!-- hero badge row -->
+      <div class="flex items-center justify-center gap-6 mt-12 text-sm text-gray-400">
+        <span class="flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-emerald-500" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+          </svg>
+          No coding required
+        </span>
+        <span class="flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-emerald-500" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+          </svg>
+          Live preview
+        </span>
+        <span class="flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-emerald-500" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+          </svg>
+          Free to use
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── DEMO VIDEO ─────────────────────────────────────────────────────── -->
+  <section id="demo" class="py-20 px-6 bg-[#F9FAFB]">
+    <div class="max-w-4xl mx-auto">
+
+      <div class="text-center mb-10 fade-in">
+        <span class="text-gray-400 text-xs font-bold uppercase tracking-[0.18em]">See it in action</span>
+        <h2 class="text-3xl font-bold text-gray-900 mt-2">Watch the demo</h2>
+        <p class="text-gray-500 mt-2 text-sm">See how fast you can go from idea to a working Chrome Extension.</p>
+      </div>
+
+      <div class="fade-in rounded-2xl overflow-hidden aspect-video" style="box-shadow: 0 8px 32px -4px rgba(0,0,0,0.14)">
+        <iframe
+          class="w-full h-full"
+          src="https://www.youtube.com/embed/4XChia6MN98"
+          title="Extension Builder Demo"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FEATURES ───────────────────────────────────────────────────────── -->
+  <section id="features" class="py-20 px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="text-center mb-14 fade-in">
+        <span class="text-gray-400 text-xs font-bold uppercase tracking-[0.18em]">Features</span>
+        <h2 class="text-3xl font-bold text-gray-900 mt-2">Everything you need to ship</h2>
+        <p class="text-gray-500 mt-3 max-w-xl mx-auto">From idea to installed extension in under a minute.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- 1 -->
+        <div class="card-hover fade-in stagger-1 bg-[#F9FAFB] rounded-2xl p-7 border border-gray-100" style="box-shadow: 0 4px 6px -1px rgba(0,0,0,0.07)">
+          <div class="w-11 h-11 bg-gray-100 rounded-xl flex items-center justify-center mb-5">
+            <svg class="w-5 h-5 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M21.17 8H12V2.83"/><path d="m15.5 15.5-3-3V9"/>
+            </svg>
+          </div>
+          <h3 class="text-gray-900 font-bold text-lg mb-2">AI Generation</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Describe your extension in plain English. Gemini writes the full manifest, popup UI, background worker, and content scripts instantly.</p>
+        </div>
+
+        <!-- 2 -->
+        <div class="card-hover fade-in stagger-2 bg-[#F9FAFB] rounded-2xl p-7 border border-gray-100" style="box-shadow: 0 4px 6px -1px rgba(0,0,0,0.07)">
+          <div class="w-11 h-11 bg-gray-100 rounded-xl flex items-center justify-center mb-5">
+            <svg class="w-5 h-5 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/>
+            </svg>
+          </div>
+          <h3 class="text-gray-900 font-bold text-lg mb-2">Live Preview</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Your extension renders live in the side panel. Buttons that manipulate the page work on whatever website you're currently viewing.</p>
+        </div>
+
+        <!-- 3 -->
+        <div class="card-hover fade-in stagger-3 bg-[#F9FAFB] rounded-2xl p-7 border border-gray-100" style="box-shadow: 0 4px 6px -1px rgba(0,0,0,0.07)">
+          <div class="w-11 h-11 bg-gray-100 rounded-xl flex items-center justify-center mb-5">
+            <svg class="w-5 h-5 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+          </div>
+          <h3 class="text-gray-900 font-bold text-lg mb-2">Code Inspector</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Click any file card to see full syntax-highlighted source code. Every version from every message stays accessible in the chat history.</p>
+        </div>
+
+        <!-- 4 -->
+        <div class="card-hover fade-in stagger-4 bg-[#F9FAFB] rounded-2xl p-7 border border-gray-100" style="box-shadow: 0 4px 6px -1px rgba(0,0,0,0.07)">
+          <div class="w-11 h-11 bg-gray-100 rounded-xl flex items-center justify-center mb-5">
+            <svg class="w-5 h-5 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+          </div>
+          <h3 class="text-gray-900 font-bold text-lg mb-2">One-Click Export</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Download a ready-to-install ZIP with custom icons generated automatically. Unzip and load in Chrome in under 30 seconds.</p>
+        </div>
+
+        <!-- 5 -->
+        <div class="card-hover fade-in stagger-5 bg-[#F9FAFB] rounded-2xl p-7 border border-gray-100" style="box-shadow: 0 4px 6px -1px rgba(0,0,0,0.07)">
+          <div class="w-11 h-11 bg-gray-100 rounded-xl flex items-center justify-center mb-5">
+            <svg class="w-5 h-5 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 6.5C10.5 5 8.5 4 6 4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h3.5c1.5 0 3 .5 4.5 1.5"/>
+              <path d="M12 6.5C13.5 5 15.5 4 18 4h3a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-3.5c-1.5 0-3 .5-4.5 1.5"/>
+            </svg>
+          </div>
+          <h3 class="text-gray-900 font-bold text-lg mb-2">Session History</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">All your projects are saved automatically. Resume any session, rename projects, and continue conversations exactly where you left off.</p>
+        </div>
+
+        <!-- 6 -->
+        <div class="card-hover fade-in stagger-6 bg-[#F9FAFB] rounded-2xl p-7 border border-gray-100" style="box-shadow: 0 4px 6px -1px rgba(0,0,0,0.07)">
+          <div class="w-11 h-11 bg-gray-100 rounded-xl flex items-center justify-center mb-5">
+            <svg class="w-5 h-5 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <h3 class="text-gray-900 font-bold text-lg mb-2">Real Page Bridge</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Preview extensions interact with the actual page you're browsing — not a simulation. Dark mode, DOM edits, tab queries: all real, all live.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HOW IT WORKS ───────────────────────────────────────────────────── -->
+  <section id="how-it-works" class="py-20 px-6 bg-[#F9FAFB]">
+    <div class="max-w-4xl mx-auto">
+
+      <div class="text-center mb-14 fade-in">
+        <span class="text-gray-400 text-xs font-bold uppercase tracking-[0.18em]">How it works</span>
+        <h2 class="text-3xl font-bold text-gray-900 mt-2">From idea to extension in 4 steps</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <div class="card-hover fade-in stagger-1 bg-white rounded-2xl p-7 border border-gray-100" style="box-shadow: 0 4px 6px -1px rgba(0,0,0,0.07)">
+          <div class="flex items-start gap-5">
+            <span class="text-5xl font-extrabold text-blue-100 leading-none shrink-0 select-none">01</span>
+            <div>
+              <h3 class="font-bold text-gray-900 text-base mb-1.5">Describe your idea</h3>
+              <p class="text-gray-500 text-sm leading-relaxed">Type what you want your extension to do — as naturally as talking to a person. "A button that highlights all links in yellow" is enough.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-hover fade-in stagger-2 bg-white rounded-2xl p-7 border border-gray-100" style="box-shadow: 0 4px 6px -1px rgba(0,0,0,0.07)">
+          <div class="flex items-start gap-5">
+            <span class="text-5xl font-extrabold text-blue-100 leading-none shrink-0 select-none">02</span>
+            <div>
+              <h3 class="font-bold text-gray-900 text-base mb-1.5">AI builds it instantly</h3>
+              <p class="text-gray-500 text-sm leading-relaxed">Gemini generates a complete Chrome Extension — manifest, popup UI, styles, background worker, and content scripts — in seconds.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-hover fade-in stagger-3 bg-white rounded-2xl p-7 border border-gray-100" style="box-shadow: 0 4px 6px -1px rgba(0,0,0,0.07)">
+          <div class="flex items-start gap-5">
+            <span class="text-5xl font-extrabold text-blue-100 leading-none shrink-0 select-none">03</span>
+            <div>
+              <h3 class="font-bold text-gray-900 text-base mb-1.5">Preview & refine</h3>
+              <p class="text-gray-500 text-sm leading-relaxed">See your extension running live in the panel. Send follow-up messages to tweak it — "make the button blue" or "add a counter badge".</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-hover fade-in stagger-4 bg-white rounded-2xl p-7 border border-gray-100" style="box-shadow: 0 4px 6px -1px rgba(0,0,0,0.07)">
+          <div class="flex items-start gap-5">
+            <span class="text-5xl font-extrabold text-blue-100 leading-none shrink-0 select-none">04</span>
+            <div>
+              <h3 class="font-bold text-gray-900 text-base mb-1.5">Download & install</h3>
+              <p class="text-gray-500 text-sm leading-relaxed">Click Download Extension to get a ZIP. Open chrome://extensions, enable Developer Mode, click Load Unpacked — your extension is live.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TECH STACK ─────────────────────────────────────────────────────── -->
+  <section class="py-20 px-6 bg-white">
+    <div class="max-w-4xl mx-auto text-center">
+
+      <div class="fade-in mb-12">
+        <span class="text-gray-400 text-xs font-bold uppercase tracking-[0.18em]">Tech Stack</span>
+        <h2 class="text-3xl font-bold text-gray-900 mt-2">Built with modern tools</h2>
+        <p class="text-gray-500 mt-2 text-sm max-w-lg mx-auto">Every layer chosen for reliability, performance, and developer experience.</p>
+      </div>
+
+      <div class="grid grid-cols-3 md:grid-cols-6 gap-4 fade-in">
+
+        <!-- React -->
+        <div class="card-hover bg-[#F9FAFB] rounded-xl p-5 flex flex-col items-center gap-2.5 border border-gray-100" style="box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05)">
+          <div class="w-9 h-9 bg-cyan-50 rounded-lg flex items-center justify-center">
+            <svg class="w-5 h-5 text-cyan-500" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="12" r="2.5"/>
+              <path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 2C6.5 2 2 6.7 2 12s4.5 10 10 10 10-4.7 10-10S17.5 2 12 2z" opacity="0"/>
+              <ellipse cx="12" cy="12" rx="10" ry="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <ellipse cx="12" cy="12" rx="10" ry="4" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(60 12 12)"/>
+              <ellipse cx="12" cy="12" rx="10" ry="4" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(120 12 12)"/>
+            </svg>
+          </div>
+          <span class="text-xs font-semibold text-gray-600">React</span>
+        </div>
+
+        <!-- TypeScript -->
+        <div class="card-hover bg-[#F9FAFB] rounded-xl p-5 flex flex-col items-center gap-2.5 border border-gray-100" style="box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05)">
+          <div class="w-9 h-9 bg-blue-600 rounded-lg flex items-center justify-center">
+            <span class="text-white text-xs font-extrabold tracking-tight">TS</span>
+          </div>
+          <span class="text-xs font-semibold text-gray-600">TypeScript</span>
+        </div>
+
+        <!-- Vite -->
+        <div class="card-hover bg-[#F9FAFB] rounded-xl p-5 flex flex-col items-center gap-2.5 border border-gray-100" style="box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05)">
+          <div class="w-9 h-9 bg-gradient-to-br from-purple-500 to-amber-400 rounded-lg flex items-center justify-center">
+            <span class="text-white text-base">⚡</span>
+          </div>
+          <span class="text-xs font-semibold text-gray-600">Vite</span>
+        </div>
+
+        <!-- Gemini -->
+        <div class="card-hover bg-[#F9FAFB] rounded-xl p-5 flex flex-col items-center gap-2.5 border border-gray-100" style="box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05)">
+          <div class="w-9 h-9 bg-gradient-to-br from-blue-500 to-violet-600 rounded-lg flex items-center justify-center">
+            <span class="text-white text-sm font-extrabold">G</span>
+          </div>
+          <span class="text-xs font-semibold text-gray-600">Gemini AI</span>
+        </div>
+
+        <!-- Vercel -->
+        <div class="card-hover bg-[#F9FAFB] rounded-xl p-5 flex flex-col items-center gap-2.5 border border-gray-100" style="box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05)">
+          <div class="w-9 h-9 bg-black rounded-lg flex items-center justify-center">
+            <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L2 19.5h20L12 2z"/>
+            </svg>
+          </div>
+          <span class="text-xs font-semibold text-gray-600">Vercel</span>
+        </div>
+
+        <!-- Chrome MV3 -->
+        <div class="card-hover bg-[#F9FAFB] rounded-xl p-5 flex flex-col items-center gap-2.5 border border-gray-100" style="box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05)">
+          <div class="w-9 h-9 bg-white rounded-lg border border-gray-200 flex items-center justify-center overflow-hidden" style="box-shadow:0 2px 4px rgba(0,0,0,0.08)">
+            <!-- Chrome logo rings -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5" fill="#4285F4"/>
+              <path d="M12 7h10a10 10 0 0 0-10-5v5z" fill="#EA4335"/>
+              <path d="M12 7H2a10 10 0 0 0 5 8.66L12 7z" fill="#FBBC05"/>
+              <path d="M7 15.66A10 10 0 0 0 22 12h-10l-5 3.66z" fill="#34A853"/>
+              <circle cx="12" cy="12" r="3.5" fill="white"/>
+            </svg>
+          </div>
+          <span class="text-xs font-semibold text-gray-600">Chrome MV3</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BOTTOM CTA ─────────────────────────────────────────────────────── -->
+  <section class="py-28 px-6 bg-[#F9FAFB]">
+    <div class="max-w-2xl mx-auto text-center fade-in">
+      <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-5">
+        Ready to build your<br/>first extension?
+      </h2>
+      <p class="text-gray-500 text-lg mb-10 leading-relaxed">
+        It's free. No account needed.<br/>
+        Just open the side panel and start describing.
+      </p>
+      <a href="/extension.zip" download class="btn-primary inline-block px-10 py-4 bg-gray-900 hover:bg-gray-800 text-white font-bold rounded-xl text-lg shadow-md">
+        Download Extension — it's free
+      </a>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────────────────── -->
+  <footer class="border-t border-gray-100 py-8 px-6 bg-white">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-400">
+
+      <div class="flex items-center gap-2">
+        <img src="/icon128.png" class="w-6 h-6" alt="Extension Builder icon" />
+        <span class="font-semibold text-gray-500">Extension Builder</span>
+      </div>
+
+      <span>Built by Oron Reem &nbsp;·&nbsp; Powered by Gemini &amp; Vercel</span>
+
+      <a href="https://github.com" class="hover:text-gray-700 transition-colors font-medium">
+        GitHub →
+      </a>
+
+    </div>
+  </footer>
+
+  <!-- ── SCROLL ANIMATIONS ──────────────────────────────────────────────── -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible')
+          observer.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.1 })
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el))
+  </script>
+
+</body>
+</html>
